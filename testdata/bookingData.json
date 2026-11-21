@@ -1,0 +1,19 @@
+{
+  "search": {
+    "location": "Sydney",
+    "hotel": "Hotel Creek",
+    "roomType": "Standard",
+    "roomCount": "1",
+    "adults": "2",
+    "children": "0"
+  },
+  "guest": {
+    "firstName": "Playwright",
+    "lastName": "Tester",
+    "address": "1 Automation Avenue, Test City",
+    "cardNumber": "4111111111111111",
+    "cardType": "VISA",
+    "expiryMonth": "12",
+    "cvv": "123"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "validUsers": [
+    {
+      "username": "haristester01",
+      "password": "haristester01",
+      "expectedMessage": "Welcome to Adactin Group of Hotels"
+    }
+  ],
+  "invalidUsers": [
+    {
+      "name": "invalid username and password",
+      "username": "not-a-real-user",
+      "password": "not-a-real-password",
+      "expectedError": "Invalid Login details or Your Password might have expired"
+    },
+    {
+      "name": "blank username",
+      "username": "",
+      "password": "anything",
+      "expectedError": "Enter Username"
+    },
+    {
+      "name": "blank password",
+      "username": "anything",
+      "password": "",
+      "expectedError": "Enter Password"
+    }
+  ]
+}
