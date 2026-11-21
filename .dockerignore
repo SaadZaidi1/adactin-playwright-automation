@@ -1,0 +1,11 @@
+node_modules
+playwright-report
+test-results
+allure-results
+allure-report
+.git
+.github
+.vscode
+npm-debug.log
+Lab-Manuals
+*.md
