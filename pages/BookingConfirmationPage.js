@@ -1,3 +1,5 @@
+import { waitForInputValue, waitForVisible } from '../utilities/waits.js';
+
 export default class BookingConfirmationPage {
   constructor(page) {
     this.page = page;
@@ -13,11 +15,8 @@ export default class BookingConfirmationPage {
   }
 
   async waitForBooking() {
-    await this.orderNumber.waitFor({ state: 'visible', timeout: 30_000 });
-    await this.page.waitForFunction(() => {
-      const value = document.querySelector('#order_no')?.value;
-      return Boolean(value && value.trim());
-    });
+    await waitForVisible(this.orderNumber, { timeout: 30_000 });
+    await waitForInputValue(this.page, '#order_no');
     return this.orderNumber.inputValue();
   }
 }

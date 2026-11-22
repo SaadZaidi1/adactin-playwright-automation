@@ -1,0 +1,68 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "maxResponseTimeMs": 5000,
+  "contentType": "application/json",
+  "cases": [
+    {
+      "name": "GET retrieves a resource",
+      "method": "GET",
+      "path": "/posts/1",
+      "expectedStatus": 200,
+      "expectedBody": { "id": 1, "userId": 1 },
+      "schema": {
+        "type": "object",
+        "required": ["id", "userId", "title", "body"],
+        "properties": {
+          "id": { "type": "integer" },
+          "userId": { "type": "integer" },
+          "title": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "POST creates a resource",
+      "method": "POST",
+      "path": "/posts",
+      "expectedStatus": 201,
+      "payload": { "title": "Playwright API test", "body": "Created by the test suite", "userId": 1 },
+      "expectedBody": { "title": "Playwright API test", "body": "Created by the test suite", "userId": 1 },
+      "schema": {
+        "type": "object",
+        "required": ["id", "userId", "title", "body"],
+        "properties": {
+          "id": { "type": "integer" },
+          "userId": { "type": "integer" },
+          "title": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "PUT updates a resource",
+      "method": "PUT",
+      "path": "/posts/1",
+      "expectedStatus": 200,
+      "payload": { "id": 1, "title": "Updated by Playwright", "body": "Updated body", "userId": 1 },
+      "expectedBody": { "id": 1, "title": "Updated by Playwright", "body": "Updated body", "userId": 1 },
+      "schema": {
+        "type": "object",
+        "required": ["id", "userId", "title", "body"],
+        "properties": {
+          "id": { "type": "integer" },
+          "userId": { "type": "integer" },
+          "title": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "DELETE removes a resource",
+      "method": "DELETE",
+      "path": "/posts/1",
+      "expectedStatus": 200,
+      "expectedBody": {},
+      "schema": { "type": "object", "maxProperties": 0 }
+    }
+  ]
+}

@@ -1,33 +1,40 @@
 import { test, expect } from '@playwright/test';
+import Ajv from 'ajv';
+import apiData from '../../testdata/apiData.json' with { type: 'json' };
 
-const apiBaseUrl = process.env.API_BASE_URL || 'https://jsonplaceholder.typicode.com';
+const ajv = new Ajv({ allErrors: true, strict: false });
+const apiBaseUrl = process.env.API_BASE_URL || apiData.baseUrl;
 
-test.describe('API automation', () => {
-  test('GET retrieves a resource and validates its body', async ({ request }) => {
-    const response = await request.get(`${apiBaseUrl}/posts/1`);
-    expect(response.status()).toBe(200);
-    expect(response.ok()).toBeTruthy();
-    expect(response.headers()['content-type']).toContain('application/json');
-    expect(await response.json()).toEqual(expect.objectContaining({ id: 1, userId: 1 }));
-  });
+async function executeRequest(request, data) {
+  const options = data.payload ? { data: data.payload } : undefined;
+  const startedAt = performance.now();
+  const response = await request[data.method.toLowerCase()](`${apiBaseUrl}${data.path}`, options);
+  return { response, responseTimeMs: performance.now() - startedAt };
+}
 
-  test('POST creates a resource', async ({ request }) => {
-    const payload = { title: 'Playwright API test', body: 'Created by the test suite', userId: 1 };
-    const response = await request.post(`${apiBaseUrl}/posts`, { data: payload });
-    expect(response.status()).toBe(201);
-    expect(await response.json()).toEqual(expect.objectContaining(payload));
-  });
+test.describe('JSON-driven API automation', () => {
+  for (const data of apiData.cases) {
+    test(data.name, async ({ request }, testInfo) => {
+      const { response, responseTimeMs } = await executeRequest(request, data);
+      const body = await response.json();
 
-  test('PUT updates a resource', async ({ request }) => {
-    const payload = { id: 1, title: 'Updated by Playwright', body: 'Updated body', userId: 1 };
-    const response = await request.put(`${apiBaseUrl}/posts/1`, { data: payload });
-    expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual(payload);
-  });
+      await testInfo.attach('API response metadata', {
+        body: Buffer.from(JSON.stringify({
+          method: data.method,
+          path: data.path,
+          status: response.status(),
+          responseTimeMs
+        }, null, 2)),
+        contentType: 'application/json'
+      });
 
-  test('DELETE removes a resource', async ({ request }) => {
-    const response = await request.delete(`${apiBaseUrl}/posts/1`);
-    expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual({});
-  });
+      expect(response.status()).toBe(data.expectedStatus);
+      expect(response.headers()['content-type']).toContain(apiData.contentType);
+      expect(responseTimeMs).toBeLessThan(apiData.maxResponseTimeMs);
+      expect(body).toEqual(expect.objectContaining(data.expectedBody));
+
+      const validate = ajv.compile(data.schema);
+      expect(validate(body), JSON.stringify(validate.errors)).toBeTruthy();
+    });
+  }
 });

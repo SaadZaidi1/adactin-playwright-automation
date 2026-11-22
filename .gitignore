@@ -8,3 +8,4 @@ blob-report/
 .idea/
 .vscode/
 npm-debug.log*
+logs/

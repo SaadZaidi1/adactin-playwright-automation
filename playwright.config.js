@@ -4,6 +4,8 @@ const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './fixtures/globalSetup.js',
+  globalTeardown: './fixtures/globalTeardown.js',
   fullyParallel: false,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
