@@ -29,3 +29,12 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: allure-results-and-logs
+          path: |
+            allure-results/
+            test-results/
+            logs/
+          retention-days: 30

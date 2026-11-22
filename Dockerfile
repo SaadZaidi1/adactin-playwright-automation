@@ -7,4 +7,4 @@ RUN npm ci
 
 COPY . .
 
-CMD ["npx", "playwright", "test", "--project=chromium"]
+CMD ["npx", "playwright", "test", "--project=chromium", "--project=api"]
