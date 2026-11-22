@@ -15,6 +15,8 @@ scripts/              Jenkins Docker build/run/report script
 .github/workflows/    GitHub Actions CI
 ```
 
+The complete component and execution diagram is in [docs/architecture.md](docs/architecture.md).
+
 ## Prerequisites
 
 - Node.js 20 or newer (Node.js 24 is used in CI)
@@ -50,7 +52,7 @@ npx playwright test tests/ui --project=chromium
 
 ## Reports
 
-Every run writes a Playwright HTML report to `playwright-report` and raw Allure results to `allure-results`. UI tests attach a final screenshot, named test steps, and important step screenshots.
+Every run writes a Playwright HTML report to `playwright-report`, raw Allure results to `allure-results`, and structured execution logs to `logs`. UI tests attach a final screenshot, named test steps, important step screenshots, and per-test logs.
 
 ```powershell
 npm run report
@@ -75,7 +77,18 @@ docker run --rm -e CI=true -e ADACTIN_USERNAME -e ADACTIN_PASSWORD adactin-playw
 
 ## Jenkins Freestyle setup
 
-Follow Part 08 for the Windows Jenkins, Docker Desktop, GitHub credential, webhook, and ngrok setup. Configure the job as follows:
+The repository contains both a declarative `Jenkinsfile` (required project delivery) and the Part 08 Windows Freestyle helper. For Pipeline-as-Code, create a **Pipeline** job, choose **Pipeline script from SCM**, select Git, and point it to this repository and `Jenkinsfile`.
+
+The declarative pipeline:
+
+- polls source control every five minutes and also runs on a weekday schedule;
+- builds the pinned Docker image;
+- executes the Chromium UI and API projects;
+- publishes Playwright HTML and Allure reports;
+- archives screenshots, traces, videos, test results, and structured logs;
+- always removes its temporary container.
+
+For the manual Freestyle workflow from Part 08, configure the job as follows:
 
 1. Source Code Management: Git; branch `*/main` (or `*/master`).
 2. Build trigger: **GitHub hook trigger for GITScm polling**.
@@ -95,9 +108,9 @@ The script preserves the test exit code, copies HTML and Allure artifacts out ev
 | Part 03 – POM | One class per application page in `pages/` |
 | Part 04 – Allure | Dual HTML/Allure reporters, named steps, attachments |
 | Part 05 – hooks | Auto-navigation/auth fixtures and `afterEach` screenshot hook |
-| Part 06 – API | Independent GET/POST/PUT/DELETE request tests with status/body/header assertions |
+| Part 06 – API | JSON-driven GET/POST/PUT/DELETE tests with status, body, schema, header, and response-time assertions |
 | Part 07 – Docker | Pinned official Playwright image and `.dockerignore` |
-| Part 08 – Jenkins CI/CD | Jenkins batch pipeline, report publishing instructions, GitHub Actions workflow |
+| Part 08 – Jenkins CI/CD | Declarative Jenkinsfile, Freestyle helper, report/artifact publishing, schedules, and GitHub Actions |
 
 ## Test design notes
 
@@ -109,3 +122,7 @@ The script preserves the test exit code, copies HTML and Allure artifacts out ev
 - The teaching site can occasionally change the selected room type during booking; this is retained as a `known-defect` report annotation while the selected search result is asserted strictly.
 - CI uses one worker and retries because the public teaching site can be slow; local runs remain parallel and retry-free.
 - API tests use JSONPlaceholder's documented simulated CRUD behavior and may be redirected with `API_BASE_URL`.
+
+## Submission evidence
+
+CI screenshots belong in `docs/evidence`. They must be captured from a real successful Jenkins build. Docker Desktop requires hardware virtualization; enable Intel VT-x/AMD-V in BIOS/UEFI before attempting the local container and Jenkins evidence run if Windows reports virtualization disabled.
