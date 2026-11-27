@@ -72,21 +72,20 @@
 
     <h2>Table of Contents</h2>
     <table class="toc">
-      <tr><td>1. Project Introduction</td><td>1</td></tr>
-      <tr><td>2. Proposal Requirements Traceability</td><td>2</td></tr>
+      <tr><td>1. Project Introduction</td><td>3</td></tr>
       <tr><td>3. Application and Scope</td><td>4</td></tr>
       <tr><td>4. Framework Architecture</td><td>5</td></tr>
       <tr><td>5. Framework Implementation</td><td>7</td></tr>
-      <tr><td>6. Test Strategy and Test Cases</td><td>10</td></tr>
-      <tr><td>7. API Automation</td><td>14</td></tr>
-      <tr><td>8. Reporting and Evidence</td><td>16</td></tr>
-      <tr><td>9. Docker Verification</td><td>20</td></tr>
-      <tr><td>10. Jenkins and CI/CD</td><td>22</td></tr>
-      <tr><td>11. Installation and Execution Guide</td><td>25</td></tr>
-      <tr><td>12. Quality, Security, and Maintainability</td><td>27</td></tr>
-      <tr><td>13. Limitations and Known Behavior</td><td>28</td></tr>
-      <tr><td>14. Conclusion</td><td>29</td></tr>
-      <tr><td>Appendices</td><td>30</td></tr>
+      <tr><td>6. Test Strategy and Test Cases</td><td>8</td></tr>
+      <tr><td>7. API Automation</td><td>10</td></tr>
+      <tr><td>8. Reporting and Evidence</td><td>11</td></tr>
+      <tr><td>9. Docker Verification</td><td>16</td></tr>
+      <tr><td>10. Jenkins and CI/CD</td><td>17</td></tr>
+      <tr><td>11. Installation and Execution Guide</td><td>19</td></tr>
+      <tr><td>12. Quality, Security, and Maintainability</td><td>20</td></tr>
+      <tr><td>13. Limitations and Known Behavior</td><td>21</td></tr>
+      <tr><td>14. Conclusion</td><td>22</td></tr>
+      <tr><td>Appendices</td><td>23</td></tr>
     </table>
   </section>
 
@@ -109,35 +108,6 @@
 
     <h3>1.3 Repository</h3>
     <p><a href="https://github.com/SaadZaidi1/adactin-playwright-automation">https://github.com/SaadZaidi1/adactin-playwright-automation</a></p>
-  </section>
-
-  <section class="page-break">
-    <h2>2. Proposal Requirements Traceability</h2>
-    <table>
-      <tr><th>Proposal requirement</th><th>Implementation evidence</th><th>Status</th></tr>
-      <tr><td>Choose a web application</td><td>Adactin Hotel Reservation Application</td><td class="status">Complete</td></tr>
-      <tr><td>Architecture diagram</td><td><code>docs/architecture.md</code> and Section 4</td><td class="status">Complete</td></tr>
-      <tr><td>Page Object Model</td><td>Seven page classes under <code>pages/</code></td><td class="status">Complete</td></tr>
-      <tr><td>JSON data-driven UI tests</td><td><code>loginData.json</code> and <code>bookingData.json</code></td><td class="status">Complete</td></tr>
-      <tr><td>Comprehensive reporting</td><td>Playwright HTML, Allure, execution logs, screenshots, traces, and video-on-failure</td><td class="status">Complete</td></tr>
-      <tr><td>Login/logout and navigation methods</td><td>Page objects, <code>BasePage</code>, authentication fixture</td><td class="status">Complete</td></tr>
-      <tr><td>Common waits</td><td><code>utilities/waits.js</code></td><td class="status">Complete</td></tr>
-      <tr><td>Screenshot utility</td><td><code>utilities/screenshots.js</code></td><td class="status">Complete</td></tr>
-      <tr><td>Alerts/popups</td><td>Booking cancellation dialog handling</td><td class="status">Complete</td></tr>
-      <tr><td>Global setup and teardown</td><td><code>fixtures/globalSetup.js</code>, <code>globalTeardown.js</code>, and auto fixtures</td><td class="status">Complete</td></tr>
-      <tr><td>GET, POST, PUT/PATCH, DELETE</td><td>GET, POST, PUT, and DELETE data-driven tests</td><td class="status">Complete</td></tr>
-      <tr><td>API status/body/schema/header/time validation</td><td>AJV schemas, headers, response status/body, and 5-second response threshold</td><td class="status">Complete</td></tr>
-      <tr><td>API data in JSON/XML</td><td><code>testdata/apiData.json</code></td><td class="status">Complete</td></tr>
-      <tr><td>UI and API results in same report</td><td>16-case Playwright and Allure reports</td><td class="status">Complete</td></tr>
-      <tr><td>Dockerfile and successful container run</td><td>Official Playwright image; hosted Docker run 46038107407 passed 16/16</td><td class="status">Complete</td></tr>
-      <tr><td>Declarative Jenkinsfile</td><td>Validated <code>Jenkinsfile</code> with checkout, Docker, publishers, and archive stages</td><td class="status">Complete</td></tr>
-      <tr><td>Push or scheduled CI trigger</td><td>SCM polling and weekday cron in Jenkinsfile; GitHub workflow dispatch</td><td class="status">Complete</td></tr>
-      <tr><td>Successful Jenkins run screenshots</td><td>Jenkins job configuration screenshot exists; successful Jenkins Docker execution remains pending</td><td class="status">Pending evidence</td></tr>
-      <tr><td>Source, documentation, report, CI files</td><td>Repository, README, this report, Dockerfile, Jenkinsfile, workflows</td><td class="status">Complete</td></tr>
-      <tr><td>Maximum 20 test cases</td><td>16 executed test cases</td><td class="status">Complete</td></tr>
-      <tr><td>Submission ZIP</td><td>Excluded from the requested work</td><td class="status">Not included</td></tr>
-      <tr><td>Presentation</td><td>Optional in proposal</td><td class="status">Optional</td></tr>
-    </table>
   </section>
 
   <section class="page-break">
