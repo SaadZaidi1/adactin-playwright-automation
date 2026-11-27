@@ -1,0 +1,82 @@
+name: Docker Verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-tests:
+    name: Build image and run UI/API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE_NAME: adactin-playwright:github-verification
+      CONTAINER_NAME: adactin-playwright-verification
+      ADACTIN_USERNAME: ${{ secrets.ADACTIN_USERNAME }}
+      ADACTIN_PASSWORD: ${{ secrets.ADACTIN_PASSWORD }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Record Docker environment
+        run: |
+          docker version
+          docker info
+
+      - name: Build Playwright Docker image
+        run: docker build --tag "$IMAGE_NAME" .
+
+      - name: Run Chromium UI and API tests in container
+        shell: bash
+        run: |
+          set +e
+          docker run \
+            --name "$CONTAINER_NAME" \
+            --env CI=true \
+            --env ADACTIN_USERNAME \
+            --env ADACTIN_PASSWORD \
+            "$IMAGE_NAME"
+          test_exit_code=$?
+          echo "TEST_EXIT_CODE=$test_exit_code" >> "$GITHUB_ENV"
+
+          mkdir -p docker-artifacts
+          for directory in playwright-report allure-results test-results logs; do
+            docker cp "$CONTAINER_NAME:/app/$directory" "docker-artifacts/$directory" || true
+          done
+
+          docker inspect "$IMAGE_NAME" > docker-artifacts/docker-image-inspect.json
+          {
+            echo "Docker image: $IMAGE_NAME"
+            echo "Container: $CONTAINER_NAME"
+            echo "Test exit code: $test_exit_code"
+            docker image ls "$IMAGE_NAME"
+          } | tee docker-artifacts/docker-verification.txt
+          exit 0
+
+      - name: Upload Docker reports and evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-verification-${{ github.run_number }}
+          path: docker-artifacts/
+          retention-days: 30
+
+      - name: Publish verification summary
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          {
+            echo "## Docker verification"
+            echo
+            echo "- Image: \`$IMAGE_NAME\`"
+            echo "- Test exit code: \`${TEST_EXIT_CODE:-not-run}\`"
+            echo "- Runner: \`${RUNNER_OS}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail workflow when container tests fail
+        if: ${{ always() }}
+        shell: bash
+        run: test "${TEST_EXIT_CODE:-1}" -eq 0
